@@ -1,0 +1,103 @@
+<group name="security_coach, custom_edr,">
+
+  <rule id="100100" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="integration">security_coach_edr</field>
+    <description>Security Coach EDR: Evento de telemetría capturado en el endpoint</description>
+  </rule>
+
+  <rule id="100101" level="12">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">filtrada por hackers</field>
+    <description>Security Coach: ¡CRÍTICO! El usuario intentó usar una contraseña comprometida (HIBP).</description>
+    <mitre>
+      <id>T1110</id> </mitre>
+  </rule>
+
+  <rule id="100102" level="12">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">introduciendo una tarjeta</field>
+    <description>Security Coach: BLOQUEO PREVENTIVO (Luhn). Posible robo de datos bancarios en dominio no autorizado.</description>
+    <mitre>
+      <id>T1567</id> </mitre>
+  </rule>
+
+  <rule id="100103" level="10">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">políticas DLP</field>
+    <description>Security Coach: ALERTA DLP. Intento de copia de datos sensibles bloqueado.</description>
+    <mitre>
+      <id>T1020</id> </mitre>
+  </rule>
+
+  <rule id="100104" level="12">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">robo de credenciales en segundo plano</field>
+    <description>Security Coach: ALERTA DLP CRÍTICA. Intento de robo de credenciales en segundo plano bloqueado.</description>
+    <mitre>
+      <id>T1056</id> </mitre>
+  </rule>
+
+  <rule id="100105" level="10">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">SEGURIDAD GLOBAL</field>
+    <description>Security Coach: BLOQUEO GLOBAL. Google Safe Browsing reportó el sitio como peligroso.</description>
+    <mitre>
+      <id>T1566</id> </mitre>
+  </rule>
+
+  <rule id="100106" level="12">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">ATAQUE HOMÓGRAFO</field>
+    <description>Security Coach: ¡CRÍTICO! Detectado ataque homógrafo (Punycode). El dominio oculta caracteres falsos.</description>
+    <mitre>
+      <id>T1190</id> </mitre>
+  </rule>
+
+  <rule id="100107" level="12">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">SUPLANTACIÓN DETECTADA</field>
+    <description>Security Coach: BLOQUEO POR SUPLANTACIÓN. Algoritmo Levenshtein detectó imitación de dominio.</description>
+    <mitre>
+      <id>T1566</id> </mitre>
+  </rule>
+
+  <rule id="100108" level="8">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">SITIO SOSPECHOSO</field>
+    <description>Security Coach: ADVERTENCIA. Tiposquatting posible, el sitio tiene alta similitud con un dominio legítimo.</description>
+  </rule>
+
+  <rule id="100109" level="8">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">INFRAESTRUCTURA NUEVA</field>
+    <description>Security Coach: IoC DETECTADO. El usuario navega en un dominio de muy reciente creación (Posible Phishing).</description>
+    <mitre>
+      <id>T1584</id> </mitre>
+  </rule>
+
+  <rule id="100110" level="12">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">PELIGRO CRÍTICO</field>
+    <description>Security Coach: ¡BLOQUEO! Sitio HTTP inseguro intentando capturar contraseñas en texto plano.</description>
+    <mitre>
+      <id>T1040</id> </mitre>
+  </rule>
+
+  <rule id="100111" level="7">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">PROTECCIÓN DÉBIL</field>
+    <description>Security Coach: ADVERTENCIA. La web pide contraseña sin escudos de seguridad (HSTS/CSP).</description>
+  </rule>
+
+  <rule id="100112" level="5">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">CONEXIÓN INSEGURA</field>
+    <description>Security Coach: INFORMACIÓN. El usuario está navegando por un sitio HTTP sin cifrar.</description>
+  </rule>
+
+  <rule id="100113" level="3">
+    <if_sid>100100</if_sid>
+    <field name="alert_message">Interceptor de Red activado</field>
+    <description>Security Coach: LOG DE SISTEMA. El módulo API Hooking se ha inyectado correctamente.</description>
+  </rule>
